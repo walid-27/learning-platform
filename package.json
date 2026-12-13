@@ -1,0 +1,33 @@
+{
+  "name": "l3-si-s5",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/build-content.js",
+    "drive-links": "node scripts/sync-drive-links.js",
+    "dev": "vite",
+    "build": "node scripts/build-content.js && tsc && vite build && node scripts/spa-fallback.js",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "postinstall": "node scripts/copy-pdfjs-assets.js"
+  },
+  "dependencies": {
+    "fuse.js": "^7.5.0",
+    "lucide-react": "^1.91.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-pdf": "^10.5.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vite": "^8.4.2"
+  }
+}

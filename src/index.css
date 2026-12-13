@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by the .dark class on <html> (set by useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens (Tailwind v4 keeps its config in CSS via @theme).
+   Use them as normal utilities: bg-primary-600, text-ink-muted,
+   bg-surface, shadow-soft, rounded-card, font-sans ...
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Primary: deep indigo */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+
+  /* Accent: warm amber (progress, highlights, "done") */
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 12px 32px -8px rgb(15 23 42 / 0.16);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+/* Semantic surface/text colors that switch with the theme. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+}
+
+:root {
+  --canvas: #f7f8fb;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f8;
+  --line: #e3e7ef;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-faint: #64748b;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0b1020;
+  --surface: #121a2e;
+  --surface-muted: #19223a;
+  --line: #26304a;
+  --ink: #e8ecf5;
+  --ink-muted: #a3afc4;
+  --ink-faint: #8b97ad;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  /* Visible, consistent keyboard focus */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+  ::selection {
+    @apply bg-primary-200 text-primary-900;
+  }
+}
+
+/* Small component classes (defined with @utility so they work with variants and @apply) */
+@utility card {
+  @apply rounded-card border border-line bg-surface shadow-soft;
+}
+@utility card-hover {
+  @apply transition duration-200 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lift dark:hover:border-primary-800;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary-600 text-white hover:bg-primary-700;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-surface text-ink hover:bg-surface-muted;
+}
+@utility btn-ghost {
+  @apply btn text-ink-muted hover:bg-surface-muted hover:text-ink;
+}
+@utility icon-btn {
+  @apply inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink;
+}
+
+/* react-pdf: keep pages crisp on the card background */
+.react-pdf__Page {
+  @apply mx-auto overflow-hidden rounded-lg bg-white shadow-lift;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

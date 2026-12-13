@@ -1,0 +1,38 @@
+{
+  "_comment": "Optional display info per module. The key is the start of the module folder name (accents and case ignored). Folders not listed here still appear on the site, with a generic description, icon and color.",
+  "compilation": {
+    "description": "Concepts de base, analyse lexicale et syntaxique (descendante, ascendante, LR/SLR), grammaires, automates et expressions régulières, avec des TP sur Lex/Flex et un mini analyseur lexical.",
+    "icon": "braces",
+    "color": "violet"
+  },
+  "genie logiciel": {
+    "description": "Modélisation UML (cas d'utilisation, classes, objets, séquence, activité) et patrons de conception.",
+    "icon": "workflow",
+    "color": "sky"
+  },
+  "interface homme machine": {
+    "description": "Styles d'interaction, conception d'IHM, modèles et architectures, ergonomie. TP en Java (Swing et JavaFX : événements, styles CSS).",
+    "icon": "mouse-pointer",
+    "color": "emerald"
+  },
+  "probabilites": {
+    "description": "Statistique à deux variables, échantillonnage et estimation, résumés des chapitres, séries de TD avec corrigés, tests et examens des années précédentes.",
+    "icon": "dices",
+    "color": "rose"
+  },
+  "programmation lineaire": {
+    "description": "Modélisation, méthode graphique, simplexe et dualité. Séries de TD avec corrigés, tests, examens et rattrapages des années précédentes.",
+    "icon": "sigma",
+    "color": "amber"
+  },
+  "systeme d'exploitation": {
+    "description": "Parallélisme, coopération et compétition, synchronisation des processus, sémaphores, communication inter-processus et moniteurs. TP sur les threads.",
+    "icon": "cpu",
+    "color": "teal"
+  },
+  "economie": {
+    "description": "Économie numérique, veille stratégique, veille et réseaux sociaux, gestion d'un projet de veille.",
+    "icon": "briefcase",
+    "color": "orange"
+  }
+}
