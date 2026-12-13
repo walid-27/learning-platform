@@ -309,7 +309,7 @@ if (fs.existsSync(SUMMARIES)) {
         const f = mod.files.find(f => f.id === `${mod.id}-${hash(`${modDir}/${ch}`)}`);
         if (!f) { summaryProblems.push(`${dir.name}/${name}: chapter not found: ${ch}`); continue; }
         chapterId ??= f.id;
-        f.summaryId = id;
+        f.summaryId ??= id; // a file shared by several summaries links to the first one
       }
       const body = text.slice(m ? m[0].length : 0).trim();
       mod.summaries.push({ id, moduleId: mod.id, title: meta.title ?? name, chapterId, minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)) });
