@@ -13,12 +13,19 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRIVE = path.join(ROOT, 'drive');
 const OUT = path.join(ROOT, 'scripts', 'drive-links.json');
 const ROOT_FOLDER = '16JZRZkhWAPvzM1_g8iPvSqJj_nyjvcq0'; // "Semestre 5 < SI >"
+/**
+ * Other public folders whose files keep their original names and layout ("S5": 1GL, 2PL…).
+ * A file of ./drive/ that is not in ROOT_FOLDER is looked up here by content:
+ * same size, then the same bytes.
+ */
+const EXTRA_FOLDERS = ['1Qwt7obVNA5NkEFKookA0EA8Ml94LF_7W']; // "S5"
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 
 /** Same comparison key on both sides: Drive writes "Compilation < ABBAS >", ./drive/ "Compilation (ABBAS)". */
@@ -78,6 +85,21 @@ for (const f of local) {
     (r => (r.length === 1 ? r[0] : undefined))(remote.filter(r => key(r.name) === base && r.size === f.size));
   if (hit) links[f.rel] = hit.id;
   else unmatched.push(f.rel);
+}
+
+// Files only found in an extra folder: same size, then the very same bytes.
+const sha1 = buf => crypto.createHash('sha1').update(buf).digest('hex');
+const extra = (await Promise.all(EXTRA_FOLDERS.map(id => crawl(id)))).flat();
+for (const rel of [...unmatched]) {
+  const buf = fs.readFileSync(path.join(DRIVE, ...rel.split('/')));
+  for (const r of extra.filter(r => r.size === buf.length)) {
+    const res = await fetch(`https://drive.usercontent.google.com/download?id=${r.id}&export=download`);
+    if (res.ok && sha1(Buffer.from(await res.arrayBuffer())) === sha1(buf)) {
+      links[rel] = r.id;
+      unmatched.splice(unmatched.indexOf(rel), 1);
+      break;
+    }
+  }
 }
 
 fs.writeFileSync(OUT, JSON.stringify({ folder: ROOT_FOLDER, files: links }, null, 1) + '\n');

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T23:06:16.223Z",
+ "generatedAt": "2026-12-15T22:31:09.282Z",
  "currentYear": "2026/2027",
  "modules": [
   {
@@ -24,7 +24,8 @@
      "type": "pdf",
      "size": 567114,
      "url": "materials/compilation/cours/2026-2027/chapter-1-basic-concepts.pdf",
-     "hosted": true,
+     "driveId": "1KqFa21biYN7XdOx0ScgckX7crig1fk8Q",
+     "hosted": false,
      "folder": "Cours / 2026-2027",
      "category": "cours",
      "solutionIds": [],
@@ -45,7 +46,8 @@
      "type": "pdf",
      "size": 2020636,
      "url": "materials/compilation/cours/2026-2027/chapter-2-lexical-analysis.pdf",
-     "hosted": true,
+     "driveId": "19lm5ks-PtmtjB8d97kgxSboZRzYbe0oi",
+     "hosted": false,
      "folder": "Cours / 2026-2027",
      "category": "cours",
      "solutionIds": [],
@@ -66,7 +68,8 @@
      "type": "pdf",
      "size": 1610932,
      "url": "materials/compilation/cours/2026-2027/chapter-3-syntax-analysis.pdf",
-     "hosted": true,
+     "driveId": "1ZEZZaceMYDm8MXkG_spu6eeG7LsllV3V",
+     "hosted": false,
      "folder": "Cours / 2026-2027",
      "category": "cours",
      "solutionIds": [],
@@ -171,7 +174,8 @@
      "type": "pdf",
      "size": 361568,
      "url": "materials/compilation/td/2026-2027/td-1-regular-expressions.pdf",
-     "hosted": true,
+     "driveId": "1kLdMy4tWc6P9dFwDAaFPoy8e7-zcHoqf",
+     "hosted": false,
      "folder": "TD / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -231,7 +235,8 @@
      "type": "image",
      "size": 104620,
      "url": "materials/compilation/td/2026-2027/td-4-bottom-up-parsing.jpg",
-     "hosted": true,
+     "driveId": "1-1fDGmRHL2fEx_YcWrbVyggqH7sYHxLp",
+     "hosted": false,
      "folder": "TD / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -485,7 +490,8 @@
      "type": "pdf",
      "size": 511168,
      "url": "materials/compilation/tp/2026-2027/tp-1-2-introduction-mini-lexical-analyzer.pdf",
-     "hosted": true,
+     "driveId": "1BS1XRym9uATBx25U77f-cXBP_hx9iHg2",
+     "hosted": false,
      "folder": "TP / 2026-2027",
      "category": "tp",
      "solutionIds": [],
@@ -1018,7 +1024,8 @@
      "type": "pdf",
      "size": 38818,
      "url": "materials/compilation/resume/cheat-sheet-regular-expressions.pdf",
-     "hosted": true,
+     "driveId": "13bU7EmzBmHWJEA9LB9JL-EwFkBdemRdX",
+     "hosted": false,
      "folder": "Résumé",
      "category": "ressources",
      "solutionIds": [],
@@ -1209,7 +1216,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "genie-logiciel-1-introduction-gl"
     },
     {
      "id": "genie-logiciel-79449d2d",
@@ -1229,7 +1237,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "genie-logiciel-2-cas-utilisation"
     },
     {
      "id": "genie-logiciel-69492e66",
@@ -1249,7 +1258,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "genie-logiciel-3-classes-objets-paquetages"
     },
     {
      "id": "genie-logiciel-8e054083",
@@ -1269,7 +1279,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "genie-logiciel-4-diagramme-sequences"
     },
     {
      "id": "genie-logiciel-ab63cbfc",
@@ -1289,7 +1300,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "genie-logiciel-5-diagramme-activites"
     },
     {
      "id": "genie-logiciel-3cb4528a",
@@ -1309,7 +1321,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "genie-logiciel-6-patrons-conception"
     },
     {
      "id": "genie-logiciel-e077be4e",
@@ -2075,7 +2088,50 @@
      "current": false
     }
    ],
-   "summaries": []
+   "summaries": [
+    {
+     "id": "genie-logiciel-1-introduction-gl",
+     "moduleId": "genie-logiciel",
+     "title": "Chapitre 1 · Introduction au génie logiciel et à UML",
+     "chapterId": "genie-logiciel-7720cbb9",
+     "minutes": 3
+    },
+    {
+     "id": "genie-logiciel-2-cas-utilisation",
+     "moduleId": "genie-logiciel",
+     "title": "Chapitre 2 · Diagramme de cas d'utilisation (DCU)",
+     "chapterId": "genie-logiciel-79449d2d",
+     "minutes": 2
+    },
+    {
+     "id": "genie-logiciel-3-classes-objets-paquetages",
+     "moduleId": "genie-logiciel",
+     "title": "Chapitre 3 · Diagrammes de classes, d'objets et de paquetages",
+     "chapterId": "genie-logiciel-69492e66",
+     "minutes": 5
+    },
+    {
+     "id": "genie-logiciel-4-diagramme-sequences",
+     "moduleId": "genie-logiciel",
+     "title": "Chapitre 4-1 · Diagramme de séquences (DS)",
+     "chapterId": "genie-logiciel-8e054083",
+     "minutes": 4
+    },
+    {
+     "id": "genie-logiciel-5-diagramme-activites",
+     "moduleId": "genie-logiciel",
+     "title": "Chapitre 4-2 · Diagramme d'activités (DA)",
+     "chapterId": "genie-logiciel-ab63cbfc",
+     "minutes": 3
+    },
+    {
+     "id": "genie-logiciel-6-patrons-conception",
+     "moduleId": "genie-logiciel",
+     "title": "Chapitre 5 · Patrons de conception (Design Patterns)",
+     "chapterId": "genie-logiciel-3cb4528a",
+     "minutes": 5
+    }
+   ]
   },
   {
    "id": "interface-homme-machine",
@@ -2104,7 +2160,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "interface-homme-machine-1-styles-interaction"
     },
     {
      "id": "interface-homme-machine-96d4f0b4",
@@ -2124,7 +2181,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "interface-homme-machine-2-conception-ihm"
     },
     {
      "id": "interface-homme-machine-0942b386",
@@ -2144,7 +2202,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "interface-homme-machine-3-modeles-architectures"
     },
     {
      "id": "interface-homme-machine-fdbdf59c",
@@ -2164,7 +2223,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "interface-homme-machine-4-ergonomie"
     },
     {
      "id": "interface-homme-machine-e248e001",
@@ -2179,7 +2239,8 @@
      "type": "pdf",
      "size": 1873695,
      "url": "materials/interface-homme-machine/td-tp/2026-2027/serie-1-swing-javafx.pdf",
-     "hosted": true,
+     "driveId": "1KWWbBeFTeAU6zjASnxZhsmRB2QxhKmi_",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -2199,7 +2260,8 @@
      "type": "pdf",
      "size": 476926,
      "url": "materials/interface-homme-machine/td-tp/2026-2027/serie-4-styles-css-javafx.pdf",
-     "hosted": true,
+     "driveId": "1zI4mUDpqnULSEMydOsoshOLausUJG_fr",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -2778,7 +2840,36 @@
      "current": false
     }
    ],
-   "summaries": []
+   "summaries": [
+    {
+     "id": "interface-homme-machine-1-styles-interaction",
+     "moduleId": "interface-homme-machine",
+     "title": "Chapitre 1 · Introduction et styles d'interaction",
+     "chapterId": "interface-homme-machine-1ae15a75",
+     "minutes": 3
+    },
+    {
+     "id": "interface-homme-machine-2-conception-ihm",
+     "moduleId": "interface-homme-machine",
+     "title": "Chapitre 2 · Conception des IHM",
+     "chapterId": "interface-homme-machine-96d4f0b4",
+     "minutes": 4
+    },
+    {
+     "id": "interface-homme-machine-3-modeles-architectures",
+     "moduleId": "interface-homme-machine",
+     "title": "Chapitre 3 · Modèles et architectures",
+     "chapterId": "interface-homme-machine-0942b386",
+     "minutes": 5
+    },
+    {
+     "id": "interface-homme-machine-4-ergonomie",
+     "moduleId": "interface-homme-machine",
+     "title": "Chapitre 4 · Ergonomie des IHM",
+     "chapterId": "interface-homme-machine-fdbdf59c",
+     "minutes": 7
+    }
+   ]
   },
   {
    "id": "probabilites-statistiques",
@@ -2807,7 +2898,8 @@
      "category": "cours",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": true
+     "current": true,
+     "summaryId": "probabilites-statistiques-6-statistique-deux-variables"
     },
     {
      "id": "probabilites-statistiques-4f6e1425",
@@ -2842,7 +2934,8 @@
      "type": "pdf",
      "size": 45199,
      "url": "materials/probabilites-statistiques/td/2026-2027/serie-2-echantillonnage.pdf",
-     "hosted": true,
+     "driveId": "1fcGYJQE2CwUxQQK7hfX65CZZry4FpNiH",
+     "hosted": false,
      "folder": "TD / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -3336,12 +3429,14 @@
      "type": "pdf",
      "size": 135602,
      "url": "materials/probabilites-statistiques/resume/2026-2027/resume-statistique-a-deux-variables-manuscrit.pdf",
-     "hosted": true,
+     "driveId": "1IkXnrqgJHjI8R6sWRE9C2eTUa-DmktX_",
+     "hosted": false,
      "folder": "Résumé / 2026-2027",
      "category": "ressources",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": true
+     "current": true,
+     "summaryId": "probabilites-statistiques-6-statistique-deux-variables"
     },
     {
      "id": "probabilites-statistiques-0ff9c096",
@@ -3381,7 +3476,8 @@
      "category": "ressources",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "probabilites-statistiques-1-analyse-combinatoire"
     },
     {
      "id": "probabilites-statistiques-0d0fd955",
@@ -3400,7 +3496,8 @@
      "category": "ressources",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "probabilites-statistiques-4-variables-aleatoires"
     },
     {
      "id": "probabilites-statistiques-50ec4846",
@@ -3413,7 +3510,8 @@
      "type": "image",
      "size": 129212,
      "url": "materials/probabilites-statistiques/resume/table-de-la-loi-normale.jpg",
-     "hosted": true,
+     "driveId": "19EU26Z6ZiJjhOIKgUAWctuwxxbpQKWV_",
+     "hosted": false,
      "folder": "Résumé",
      "category": "ressources",
      "solutionIds": [],
@@ -3421,7 +3519,50 @@
      "current": false
     }
    ],
-   "summaries": []
+   "summaries": [
+    {
+     "id": "probabilites-statistiques-1-analyse-combinatoire",
+     "moduleId": "probabilites-statistiques",
+     "title": "Chapitre 1 · Analyse combinatoire",
+     "chapterId": "probabilites-statistiques-aa4f643d",
+     "minutes": 2
+    },
+    {
+     "id": "probabilites-statistiques-2-axiomes-probabilites",
+     "moduleId": "probabilites-statistiques",
+     "title": "Chapitre 2 · Modèles et axiomes des probabilités",
+     "chapterId": "probabilites-statistiques-aa4f643d",
+     "minutes": 2
+    },
+    {
+     "id": "probabilites-statistiques-3-probabilite-conditionnelle",
+     "moduleId": "probabilites-statistiques",
+     "title": "Chapitre 3 · Probabilité conditionnelle et indépendance",
+     "chapterId": "probabilites-statistiques-aa4f643d",
+     "minutes": 2
+    },
+    {
+     "id": "probabilites-statistiques-4-variables-aleatoires",
+     "moduleId": "probabilites-statistiques",
+     "title": "Chapitre 4 · Variables aléatoires réelles",
+     "chapterId": "probabilites-statistiques-0d0fd955",
+     "minutes": 2
+    },
+    {
+     "id": "probabilites-statistiques-5-lois-usuelles",
+     "moduleId": "probabilites-statistiques",
+     "title": "Chapitre 5 · Lois usuelles",
+     "chapterId": "probabilites-statistiques-0d0fd955",
+     "minutes": 2
+    },
+    {
+     "id": "probabilites-statistiques-6-statistique-deux-variables",
+     "moduleId": "probabilites-statistiques",
+     "title": "Statistique descriptive à deux variables (2026-2027)",
+     "chapterId": "probabilites-statistiques-e4551478",
+     "minutes": 3
+    }
+   ]
   },
   {
    "id": "programmation-lineaire",
@@ -3445,12 +3586,14 @@
      "type": "pdf",
      "size": 395506,
      "url": "materials/programmation-lineaire/td/2026-2027/serie-4-simplexe-dualite.pdf",
-     "hosted": true,
+     "driveId": "1Nt_8tX-2kedfvxBNWFCrjp3ce7rByAyT",
+     "hosted": false,
      "folder": "TD / 2026-2027",
      "category": "td",
      "solutionIds": [],
      "exerciseIds": [],
-     "current": true
+     "current": true,
+     "summaryId": "programmation-lineaire-4-simplexe"
     },
     {
      "id": "programmation-lineaire-437d7dfb",
@@ -3472,7 +3615,8 @@
       "programmation-lineaire-c6f2d108"
      ],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "programmation-lineaire-1-modelisation"
     },
     {
      "id": "programmation-lineaire-c6f2d108",
@@ -3516,7 +3660,8 @@
       "programmation-lineaire-c6f2d108"
      ],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "programmation-lineaire-2-methode-graphique"
     },
     {
      "id": "programmation-lineaire-4ebf4db4",
@@ -3538,7 +3683,8 @@
       "programmation-lineaire-ee38812c"
      ],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "programmation-lineaire-3-problemes-classiques"
     },
     {
      "id": "programmation-lineaire-ee38812c",
@@ -3582,7 +3728,8 @@
       "programmation-lineaire-ee38812c"
      ],
      "exerciseIds": [],
-     "current": false
+     "current": false,
+     "summaryId": "programmation-lineaire-4-simplexe"
     },
     {
      "id": "programmation-lineaire-42a5f912",
@@ -3597,7 +3744,8 @@
      "type": "image",
      "size": 127016,
      "url": "materials/programmation-lineaire/tests/interrogation-1-2024-2025-universite-del-oued.jpg",
-     "hosted": true,
+     "driveId": "1U1YOIFFq6HKOn6VQz2MMLDwY7Vv-4B4s",
+     "hosted": false,
      "folder": "Tests",
      "category": "tests",
      "solutionIds": [],
@@ -3817,7 +3965,8 @@
      "type": "pdf",
      "size": 5472980,
      "url": "materials/programmation-lineaire/resume/recueil-series-1-a-4-version-scannee-annotee.pdf",
-     "hosted": true,
+     "driveId": "1P6DC75UQACVTY3Wa9PDMh-oA0l1eYnnR",
+     "hosted": false,
      "folder": "Résumé",
      "category": "ressources",
      "solutionIds": [],
@@ -3825,7 +3974,43 @@
      "current": false
     }
    ],
-   "summaries": []
+   "summaries": [
+    {
+     "id": "programmation-lineaire-1-modelisation",
+     "moduleId": "programmation-lineaire",
+     "title": "Fiche 1 · Modéliser un programme linéaire",
+     "chapterId": "programmation-lineaire-437d7dfb",
+     "minutes": 2
+    },
+    {
+     "id": "programmation-lineaire-2-methode-graphique",
+     "moduleId": "programmation-lineaire",
+     "title": "Fiche 2 · Méthode graphique, forme standard et solutions de base",
+     "chapterId": "programmation-lineaire-f89c21dc",
+     "minutes": 3
+    },
+    {
+     "id": "programmation-lineaire-3-problemes-classiques",
+     "moduleId": "programmation-lineaire",
+     "title": "Fiche 3 · Régime, affectation et transport",
+     "chapterId": "programmation-lineaire-4ebf4db4",
+     "minutes": 2
+    },
+    {
+     "id": "programmation-lineaire-4-simplexe",
+     "moduleId": "programmation-lineaire",
+     "title": "Fiche 4 · Algorithme du simplexe",
+     "chapterId": "programmation-lineaire-cf9d6a5e",
+     "minutes": 3
+    },
+    {
+     "id": "programmation-lineaire-5-dualite",
+     "moduleId": "programmation-lineaire",
+     "title": "Fiche 5 · Dualité et interprétation économique",
+     "chapterId": "programmation-lineaire-c984946f",
+     "minutes": 3
+    }
+   ]
   },
   {
    "id": "systeme-dexploitation",
@@ -3931,7 +4116,8 @@
      "type": "pdf",
      "size": 82772,
      "url": "materials/systeme-dexploitation/cours/chapter-4-monitors.pdf",
-     "hosted": true,
+     "driveId": "1t3DHokvB6oGbAYpRMWVcYZLsZYAZPhbH",
+     "hosted": false,
      "folder": "Cours",
      "category": "cours",
      "solutionIds": [],
@@ -3952,7 +4138,8 @@
      "type": "pdf",
      "size": 100997,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/serie-1-parallelism.pdf",
-     "hosted": true,
+     "driveId": "1Cwn8ne1Dd1W42KbxSQrj-2BU4AX5PngL",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -3972,7 +4159,8 @@
      "type": "pdf",
      "size": 193183,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/serie-2-synchronization-busy-waiting.pdf",
-     "hosted": true,
+     "driveId": "1640b5V60J_PcpZvFVEgtM936EEQ75GSy",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [
@@ -3994,7 +4182,8 @@
      "type": "pdf",
      "size": 48501,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/td-solutions/solution-serie-2-exercice-4-dekker.pdf",
-     "hosted": true,
+     "driveId": "1XS2j785jTEQu-4ifSY6EjAh6-hF5mhYy",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027 / TD Solutions",
      "category": "td",
      "solutionIds": [],
@@ -4016,7 +4205,8 @@
      "type": "pdf",
      "size": 82077,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/serie-3-semaphores.pdf",
-     "hosted": true,
+     "driveId": "13VqJVkCcbNH672wlTHzewO1TLjiDS41R",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -4036,7 +4226,8 @@
      "type": "pdf",
      "size": 94591,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/serie-4-interprocess-communication.pdf",
-     "hosted": true,
+     "driveId": "1Yu_MPDCsxaTP8mMcXonePxWo6NGPRz5n",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -4056,7 +4247,8 @@
      "type": "pdf",
      "size": 48641,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/serie-5-monitors.pdf",
-     "hosted": true,
+     "driveId": "13YyPlyH-mKz_DA73q_SGs3HKAVKc3taw",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "td",
      "solutionIds": [],
@@ -4208,7 +4400,8 @@
      "type": "pdf",
      "size": 78814,
      "url": "materials/systeme-dexploitation/td-tp/2026-2027/tp1-threads.pdf",
-     "hosted": true,
+     "driveId": "195pzOEoRiMX6QlEdPc9B_KPQ5gUnAdOf",
+     "hosted": false,
      "folder": "TD & TP / 2026-2027",
      "category": "tp",
      "solutionIds": [],

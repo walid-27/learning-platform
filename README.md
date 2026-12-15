@@ -27,15 +27,17 @@ npm run dev        # http://localhost:5173
      Compilation (ABBAS)/        <- one folder per module: "Name (Teacher)"
        Cours/  TD/  TP/  Tests/  Examens & Rattrapage/  Résumé/ ...
          TD Solutions/           <- sub-folders are fine
-     Emploi du Temps (S5).pdf    <- loose files go to the "Infos S5" section
+     Emploi du Temps (S5).pdf    <- loose files at the top are not published
    ```
 
 2. Run `npm run content`.
 
 The script ([scripts/build-content.js](scripts/build-content.js)):
 
-- copies every file to `public/materials/`, only copying what changed and removing
-  files that were deleted from `drive/`;
+- opens a file from **Google Drive** when it is listed in
+  [scripts/drive-links.json](scripts/drive-links.json) (viewer = Drive preview, download =
+  Drive download link). Only the files that are not on Drive are copied to
+  `public/materials/`; set `LOCAL_FILES=1` to copy every file anyway;
 - writes `src/data/content.json` (modules → files, with title, type, size, category);
 - sorts each file into **Cours, TD, TP, Tests, Examens, Ressources**, using the folder
   name first and then the file name (French or English). A file that fits nowhere goes
@@ -60,6 +62,33 @@ classified.
 **File names:** Windows does not allow `/ < > : ? *` in file names. Write years as
 `2023-2024`; the site shows them as `2023/2024`. Text in `[brackets]` becomes the
 subtitle, so `Série 3 [Semaphores]` shows as **Série 3** · Semaphores.
+
+**Google Drive links:** after uploading new files to the shared Drive folder, run
+`npm run drive-links`. It reads the public folder pages, matches each Drive file to the
+local file (folder, name and size) and rewrites `scripts/drive-links.json`. Then run
+`npm run content`: the matched files are served from Drive and removed from
+`public/materials/`.
+
+**Chapter summaries** live in `summaries/<module-id>/<n>-<name>.md` (module ids are in
+`src/data/content.json`, for example `genie-logiciel`):
+
+```
+---
+title: Chapitre 3 · Diagrammes de classes
+chapter: Cours/Chapitre 3 [DCL & DOB & DP].pdf; Cours/2026-2027/Chapter 3 [...].pdf
+---
+## Section
+Text with **bold**, `code`, lists, tables, ``` blocks and "> " callouts
+("> **Attention** …" is shown in amber).
+```
+
+`chapter:` is the file path inside the module folder; several paths are separated by
+`;`. Those files get a "Résumé" link, and the module gets a **Résumés** tab. A summary
+without `chapter:` is still listed. `npm run content` prints a ⚠ line for a path it
+cannot find.
+
+**Semester average:** the `/moyenne` page uses the units, coefficients and credits in
+[src/lib/average.ts](src/lib/average.ts). Change them there if the curriculum changes.
 
 **Module descriptions, icons and colors** are set in
 [scripts/modules.config.json](scripts/modules.config.json). A new module folder works
@@ -113,7 +142,8 @@ Files over 100 MB cannot be pushed to GitHub. The largest course file today is u
 
 | Command | What it does |
 |---|---|
-| `npm run content` | Rebuild `content.json` and `public/materials/` from `drive/` |
+| `npm run content` | Rebuild `content.json`, `summaries.json` and `public/materials/` from `drive/` and `summaries/` |
+| `npm run drive-links` | Match local files to the Google Drive folder (`scripts/drive-links.json`) |
 | `npm run dev` | Development server |
 | `npm run build` | Content + type check + production build in `dist/` |
 | `npm run preview` | Serve `dist/` locally |

@@ -58,7 +58,21 @@ function list(lines: string[], ordered: boolean, key: number) {
 function table(lines: string[], key: number) {
   // drop the "|---|---|" separator line
   const rows = lines.filter(l => !/^\|[\s:|-]+\|$/.test(l.trim()));
-  const cells = (l: string) => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  // Split on "|", except inside `code` or when escaped as "\|" (e.g. `|r| ≤ 1`, `P(A | B)`).
+  const cells = (l: string) => {
+    const out: string[] = [];
+    let cur = '', code = false;
+    const s = l.trim().replace(/^\||\|$/g, '');
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '\\' && s[i + 1] === '|') { cur += '|'; i++; continue; }
+      if (ch === '`') code = !code;
+      if (ch === '|' && !code) { out.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  };
   const [head, ...body] = rows.map(cells);
   return (
     <div key={key} className="overflow-x-auto rounded-xl border border-line">
