@@ -30,6 +30,7 @@ const fr = {
     kicker: 'Systèmes d’Information',
     title: 'L3 SI, Semestre 5',
     subtitle: 'Tous tes cours, TD, TP, tests et examens corrigés, rangés par module et dans l’ordre où tu les étudies.',
+    credit: 'by walid rb ',
     searchPlaceholder: 'Rechercher un cours, une série, un examen…',
     statModules: 'modules',
     statFiles: 'fichiers',

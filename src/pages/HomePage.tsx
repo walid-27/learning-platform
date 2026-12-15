@@ -51,6 +51,7 @@ export function HomePage() {
             {t.home.title}
           </h1>
           <p className="mt-3 text-base text-ink-muted sm:text-lg">{t.home.subtitle}</p>
+          <p className="mt-1.5 text-sm font-medium text-ink-faint">{t.home.credit}</p>
 
           <SearchBar
             className="mt-7"
