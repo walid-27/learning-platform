@@ -1,4 +1,5 @@
 import { useRef, type KeyboardEvent } from 'react';
+import { dir } from '../../i18n';
 import { cn } from '../../lib/format';
 
 export interface TabItem<K extends string> {
@@ -21,8 +22,10 @@ export function Tabs<K extends string>({ items, value, onChange, label, idPrefix
 
   const onKeyDown = (e: KeyboardEvent, index: number) => {
     let next = -1;
-    if (e.key === 'ArrowRight') next = (index + 1) % items.length;
-    else if (e.key === 'ArrowLeft') next = (index - 1 + items.length) % items.length;
+    const forward = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    const back = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === forward) next = (index + 1) % items.length;
+    else if (e.key === back) next = (index - 1 + items.length) % items.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = items.length - 1;
     if (next < 0) return;

@@ -70,7 +70,7 @@ export default function AveragePage() {
             </p>
           </div>
         </div>
-        <div className="sm:text-right">
+        <div className="sm:text-end">
           <p className="font-semibold text-ink">{filled ? (result.validated ? t.average.validated : t.average.notValidated) : t.average.empty}</p>
           <p className="text-sm text-ink-muted">{t.average.credits(result.earned, result.credits)}</p>
         </div>
@@ -126,7 +126,7 @@ export default function AveragePage() {
               onChange={e => setExamPct(Number(e.target.value))}
               className="w-full accent-primary-600"
             />
-            <span className="shrink-0 text-right text-sm font-semibold whitespace-nowrap text-ink tabular-nums">
+            <span className="shrink-0 text-end text-sm font-semibold whitespace-nowrap text-ink tabular-nums">
               {examPct}% / {100 - examPct}%
             </span>
           </div>
@@ -182,7 +182,7 @@ function ModuleRow({
         <span className="text-xs text-ink-muted lg:hidden">{t.average.colAverage} : </span>
         <span className={cn('font-semibold tabular-nums', hasAny ? tone(average) : 'text-ink-muted')}>{fmt(average)}</span>
       </div>
-      <div className="text-right text-sm lg:text-center">
+      <div className="text-end text-sm lg:text-center">
         <span className="text-xs text-ink-muted lg:hidden">{t.average.colEarned} : </span>
         <span className="font-semibold text-ink tabular-nums">{earned}</span>
       </div>

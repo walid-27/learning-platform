@@ -23,7 +23,7 @@ export function AppLayout() {
     <div className="min-h-dvh">
       <a
         href="#main"
-        className="sr-only z-50 rounded-xl bg-primary-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-xl bg-primary-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:start-3"
       >
         {t.skipToContent}
       </a>
@@ -31,7 +31,7 @@ export function AppLayout() {
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(c => !c)} />
       <MobileTopBar />
 
-      <div className={cn('transition-[padding] duration-200', collapsed ? 'lg:pl-19' : 'lg:pl-64')}>
+      <div className={cn('transition-[padding] duration-200', collapsed ? 'lg:ps-19' : 'lg:ps-64')}>
         <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 pt-6 pb-28 outline-none sm:px-6 lg:px-10 lg:pt-10 lg:pb-16">
           <Suspense fallback={<PageSkeleton />}>
             <Outlet />

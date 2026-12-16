@@ -1,14 +1,22 @@
 /**
- * All interface text lives here. To add a language, copy `fr`, translate the
- * values (keep the keys), add it to `dictionaries` and change `locale`.
- * For Arabic also set <html dir="rtl" lang="ar">.
+ * All interface text lives here: French (`fr`, below) and Arabic (`ar`, ./ar.ts).
+ * To add a language, copy `fr`, translate the values (keep the keys) and add it to
+ * `dictionaries` and `LOCALES`. The chosen language is kept in localStorage; changing
+ * it reloads the page (index.html sets <html lang dir> before the first paint).
  */
 import type { Category, FileType } from '../data/types';
+import { ar } from './ar';
 
 const fr = {
   appName: 'L3 SI',
   appTagline: 'Semestre 5',
   skipToContent: 'Aller au contenu',
+
+  /** The language switch shows the other language, so its label is written in that language. */
+  language: {
+    switchLabel: 'عرض الموقع بالعربية',
+    switchShort: 'ع',
+  },
 
   nav: {
     home: 'Accueil',
@@ -30,7 +38,6 @@ const fr = {
     kicker: 'Systèmes d’Information',
     title: 'L3 SI, Semestre 5',
     subtitle: 'Tous tes cours, TD, TP, tests et examens corrigés, rangés par module et dans l’ordre où tu les étudies.',
-    credit: 'by walid rb ',
     searchPlaceholder: 'Rechercher un cours, une série, un examen…',
     statModules: 'modules',
     statFiles: 'fichiers',
@@ -241,8 +248,34 @@ const fr = {
 
 export type Dictionary = typeof fr;
 
-const dictionaries = { fr } satisfies Record<string, Dictionary>;
+const dictionaries = { fr, ar } satisfies Record<string, Dictionary>;
 export type Locale = keyof typeof dictionaries;
 
-export const locale: Locale = 'fr';
+/** Same key as the inline script in index.html. */
+const LOCALE_KEY = 'l3si:locale';
+
+function savedLocale(): Locale {
+  try {
+    const saved = localStorage.getItem(LOCALE_KEY);
+    if (saved && saved in dictionaries) return saved as Locale;
+  } catch {
+    /* private mode */
+  }
+  return 'fr';
+}
+
+export const locale: Locale = savedLocale();
+export const dir: 'ltr' | 'rtl' = locale === 'ar' ? 'rtl' : 'ltr';
 export const t: Dictionary = dictionaries[locale];
+
+/** The other language, for the FR / ع switch. */
+export const otherLocale: Locale = locale === 'fr' ? 'ar' : 'fr';
+
+export function setLocale(next: Locale): void {
+  try {
+    localStorage.setItem(LOCALE_KEY, next);
+  } catch {
+    /* ignore */
+  }
+  window.location.reload();
+}

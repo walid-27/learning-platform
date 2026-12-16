@@ -38,7 +38,7 @@ export function CodeViewer({ url, fileName }: { url: string; fileName: string })
 
   const lines = text.split('\n');
   return (
-    <figure className="overflow-hidden rounded-card border border-line bg-surface">
+    <figure dir="ltr" className="overflow-hidden rounded-card border border-line bg-surface">
       <figcaption className="border-b border-line bg-surface-muted px-4 py-2 font-mono text-xs text-ink-muted">{fileName}</figcaption>
       <div className="max-h-[75dvh] overflow-auto">
         <pre className="py-3 font-mono text-[13px] leading-6 text-ink">

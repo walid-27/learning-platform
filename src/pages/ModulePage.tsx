@@ -30,7 +30,7 @@ function SummaryList({ summaries }: { summaries: Summary[] }) {
               <span className="block font-medium leading-snug text-ink">{s.title}</span>
               <span className="mt-1 block text-xs text-ink-muted">{t.summary.minutes(s.minutes)}</span>
             </span>
-            <ArrowRight className="mt-1 size-4 text-ink-faint transition group-hover:translate-x-0.5" aria-hidden />
+            <ArrowRight className="mt-1 size-4 text-ink-faint transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden />
           </Link>
         </li>
       ))}
@@ -66,8 +66,8 @@ export default function ModulePage() {
 
   return (
     <div>
-      <Link to="/" className="btn-ghost -ml-3 mb-4">
-        <ArrowLeft className="size-4" aria-hidden />
+      <Link to="/" className="btn-ghost -ms-3 mb-4">
+        <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
         {t.module.backToModules}
       </Link>
 

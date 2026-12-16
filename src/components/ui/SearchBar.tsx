@@ -30,7 +30,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
       </label>
       <Search
         aria-hidden
-        className={cn('pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-faint', size === 'lg' ? 'left-4 size-5' : 'left-3.5 size-4')}
+        className={cn('pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-faint', size === 'lg' ? 'start-4 size-5' : 'start-3.5 size-4')}
       />
       <input
         ref={ref}
@@ -46,7 +46,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
           'w-full rounded-2xl border border-line bg-surface text-ink shadow-soft transition placeholder:text-ink-faint',
           'focus:border-primary-400 focus:ring-4 focus:ring-primary-500/15 focus:outline-none',
           '[&::-webkit-search-cancel-button]:hidden',
-          size === 'lg' ? 'h-14 pr-12 pl-12 text-base' : 'h-11 pr-10 pl-10 text-sm',
+          size === 'lg' ? 'h-14 pe-12 ps-12 text-base' : 'h-11 pe-10 ps-10 text-sm',
         )}
       />
       {value && (
@@ -54,7 +54,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
           type="button"
           onClick={() => onChange('')}
           aria-label={t.search.clear}
-          className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-faint hover:bg-surface-muted hover:text-ink"
+          className="absolute top-1/2 end-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-faint hover:bg-surface-muted hover:text-ink"
         >
           <X className="size-4" aria-hidden />
         </button>

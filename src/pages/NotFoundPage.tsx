@@ -14,7 +14,7 @@ export function NotFoundPage({ message }: { message?: string }) {
       <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t.notFound.title}</h1>
       <p className="mt-3 max-w-md text-ink-muted">{message ?? t.notFound.text}</p>
       <Link to="/" className="btn-primary mt-8">
-        <ArrowLeft className="size-4" aria-hidden />
+        <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
         {t.notFound.back}
       </Link>
     </div>

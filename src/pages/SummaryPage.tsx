@@ -35,7 +35,7 @@ export default function SummaryPage() {
         <Link to={`/modules/${module.id}`} className="truncate rounded hover:text-ink hover:underline">
           {module.name}
         </Link>
-        <ChevronRight className="size-4 shrink-0" aria-hidden />
+        <ChevronRight className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden />
         <Link to={`/modules/${module.id}?cat=resumes`} className="rounded hover:text-ink hover:underline">
           {t.summary.tab}
         </Link>
@@ -66,11 +66,11 @@ export default function SummaryPage() {
             <span className="text-ink-muted">{t.summary.fromChapter} </span>
             <span className="font-medium text-ink">{chapter.title}</span>
           </span>
-          <ArrowRight className="size-4 text-ink-faint" aria-hidden />
+          <ArrowRight className="size-4 text-ink-faint rtl:-scale-x-100" aria-hidden />
         </Link>
       )}
 
-      <div className="mt-8">
+      <div className="mt-8" dir="ltr" lang="fr">
         {text === undefined ? (
           <div className="space-y-3">
             <Skeleton className="h-6 w-1/2" />
@@ -88,7 +88,7 @@ export default function SummaryPage() {
       <nav aria-label={t.summary.tab} className="mt-6 grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link to={`/resume/${prev.id}`} className="card card-hover flex items-center gap-3 p-4">
-            <ArrowLeft className="size-4 shrink-0 text-ink-muted" aria-hidden />
+            <ArrowLeft className="size-4 shrink-0 text-ink-muted rtl:-scale-x-100" aria-hidden />
             <span className="min-w-0">
               <span className="block text-xs text-ink-muted">{t.viewer.previous}</span>
               <span className="block truncate font-medium text-ink">{prev.title}</span>
@@ -98,8 +98,8 @@ export default function SummaryPage() {
           <span className="hidden sm:block" />
         )}
         {next && (
-          <Link to={`/resume/${next.id}`} className="card card-hover flex items-center gap-3 p-4 sm:flex-row-reverse sm:text-right">
-            <ArrowRight className="size-4 shrink-0 text-ink-muted" aria-hidden />
+          <Link to={`/resume/${next.id}`} className="card card-hover flex items-center gap-3 p-4 sm:flex-row-reverse sm:text-end">
+            <ArrowRight className="size-4 shrink-0 text-ink-muted rtl:-scale-x-100" aria-hidden />
             <span className="min-w-0">
               <span className="block text-xs text-ink-muted">{t.viewer.next}</span>
               <span className="block truncate font-medium text-ink">{next.title}</span>

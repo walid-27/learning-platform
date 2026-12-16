@@ -103,7 +103,7 @@ export default function PdfViewer({ url, onError }: PdfViewerProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-2 py-1.5 sm:px-3">
         <div className="flex items-center gap-1">
           <button type="button" className="icon-btn size-9" onClick={() => goTo(page - 1)} disabled={page <= 1} aria-label={t.viewer.previousPage} title={t.viewer.previousPage}>
-            <ChevronLeft className="size-5" aria-hidden />
+            <ChevronLeft className="size-5 rtl:-scale-x-100" aria-hidden />
           </button>
           <form
             className="flex items-center gap-1.5 text-sm text-ink-muted"
@@ -128,7 +128,7 @@ export default function PdfViewer({ url, onError }: PdfViewerProps) {
             </span>
           </form>
           <button type="button" className="icon-btn size-9" onClick={() => goTo(page + 1)} disabled={!numPages || page >= numPages} aria-label={t.viewer.nextPage} title={t.viewer.nextPage}>
-            <ChevronRight className="size-5" aria-hidden />
+            <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden />
           </button>
         </div>
 

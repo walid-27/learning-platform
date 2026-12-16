@@ -68,7 +68,7 @@ export default function ViewerPage() {
         <Link to={`/modules/${module.id}`} className="truncate rounded hover:text-ink hover:underline">
           {module.name}
         </Link>
-        <ChevronRight className="size-4 shrink-0" aria-hidden />
+        <ChevronRight className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden />
         <Link to={backTo} className="rounded hover:text-ink hover:underline">
           {t.categories[file.category]}
         </Link>
@@ -122,7 +122,7 @@ export default function ViewerPage() {
         >
           <BookOpenText className="size-4" aria-hidden />
           {t.summary.readLong}
-          <ArrowRight className="ml-auto size-4" aria-hidden />
+          <ArrowRight className="ms-auto size-4 rtl:-scale-x-100" aria-hidden />
         </Link>
       )}
 
@@ -159,12 +159,12 @@ function SiblingLink({ file, direction, highlight }: { file: CourseFile; directi
       to={`/view/${file.id}`}
       className={cn(
         'card card-hover flex items-center gap-3 p-4',
-        isNext && 'sm:flex-row-reverse sm:text-right',
+        isNext && 'sm:flex-row-reverse sm:text-end',
         highlight && 'border-primary-300 ring-2 ring-primary-500/20 dark:border-primary-700',
       )}
     >
       <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-ink-muted">
-        {isNext ? <ArrowRight className="size-4" aria-hidden /> : <ArrowLeft className="size-4" aria-hidden />}
+        {isNext ? <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden /> : <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />}
       </span>
       <span className="min-w-0">
         <span className="block text-xs text-ink-muted">{isNext ? (highlight ? t.viewer.nextUp : t.viewer.next) : t.viewer.previous}</span>

@@ -42,8 +42,8 @@ export function HomePage() {
         aria-labelledby="hero-title"
         className="relative overflow-hidden rounded-3xl border border-line bg-surface px-5 py-8 shadow-soft sm:px-10 sm:py-12"
       >
-        <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-primary-400/20 blur-3xl dark:bg-primary-500/20" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 size-64 rounded-full bg-accent-300/25 blur-3xl dark:bg-accent-500/10" />
+        <div aria-hidden className="pointer-events-none absolute -top-24 -end-20 size-72 rounded-full bg-primary-400/20 blur-3xl dark:bg-primary-500/20" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-28 -start-16 size-64 rounded-full bg-accent-300/25 blur-3xl dark:bg-accent-500/10" />
 
         <div className="relative max-w-2xl">
           <p className="text-sm font-semibold text-primary-600 dark:text-primary-300">{t.home.kicker}</p>
@@ -51,7 +51,6 @@ export function HomePage() {
             {t.home.title}
           </h1>
           <p className="mt-3 text-base text-ink-muted sm:text-lg">{t.home.subtitle}</p>
-          <p className="mt-1.5 text-sm font-medium text-ink-faint">{t.home.credit}</p>
 
           <SearchBar
             className="mt-7"
@@ -112,7 +111,7 @@ export function HomePage() {
                       {t.home.newCount(count)}
                     </span>
                   </span>
-                  <ArrowRight className="size-4 text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-primary-600" aria-hidden />
+                  <ArrowRight className="size-4 text-ink-faint transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 group-hover:text-primary-600" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -143,7 +142,7 @@ export function HomePage() {
             <span className="block font-semibold text-ink">{t.average.title}</span>
             <span className="mt-0.5 block text-sm text-ink-muted">{t.average.homeHint}</span>
           </span>
-          <ArrowRight className="size-4 text-ink-faint transition group-hover:translate-x-0.5" aria-hidden />
+          <ArrowRight className="size-4 text-ink-faint transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden />
         </Link>
 
         {/* Study tip */}

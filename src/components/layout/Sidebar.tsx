@@ -6,6 +6,7 @@ import { t } from '../../i18n';
 import { colorOf } from '../../lib/colors';
 import { cn, percent } from '../../lib/format';
 import { ModuleIcon } from '../ModuleIcon';
+import { LanguageToggle } from '../ui/LanguageToggle';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Logo } from './Logo';
 import { navItems } from './navItems';
@@ -26,7 +27,7 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
   return (
     <aside
       className={cn(
-        'fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-line bg-surface transition-[width] duration-200 lg:flex',
+        'fixed inset-y-0 start-0 z-30 hidden flex-col border-e border-line bg-surface transition-[width] duration-200 lg:flex',
         collapsed ? 'w-19 items-center' : 'w-64',
       )}
     >
@@ -87,16 +88,17 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
       </nav>
 
       <div className={cn('flex shrink-0 gap-1 border-t border-line p-3', collapsed ? 'flex-col items-center' : 'items-center')}>
+        <LanguageToggle />
         <ThemeToggle />
         <button
           type="button"
           onClick={onToggle}
-          className={cn('icon-btn', !collapsed && 'ml-auto')}
+          className={cn('icon-btn', !collapsed && 'ms-auto')}
           aria-label={collapsed ? t.nav.expand : t.nav.collapse}
           title={collapsed ? t.nav.expand : t.nav.collapse}
           aria-expanded={!collapsed}
         >
-          {collapsed ? <PanelLeftOpen className="size-5" aria-hidden /> : <PanelLeftClose className="size-5" aria-hidden />}
+          {collapsed ? <PanelLeftOpen className="size-5 rtl:-scale-x-100" aria-hidden /> : <PanelLeftClose className="size-5 rtl:-scale-x-100" aria-hidden />}
         </button>
       </div>
     </aside>

@@ -25,8 +25,8 @@ export function FileRow({ file, nested, showModule, solutionBelow }: FileRowProp
   const solution = file.solutionIds.length ? getFile(file.solutionIds[0]) : undefined;
 
   return (
-    <li className={cn('relative', nested && 'pl-6 sm:pl-10')}>
-      {nested && <CornerDownRight className="absolute top-1/2 left-1 size-4 -translate-y-1/2 text-ink-faint sm:left-4" aria-hidden />}
+    <li className={cn('relative', nested && 'ps-6 sm:ps-10')}>
+      {nested && <CornerDownRight className="absolute top-1/2 start-1 size-4 -translate-y-1/2 text-ink-faint sm:start-4 rtl:-scale-x-100" aria-hidden />}
       <div
         className={cn(
           'group relative flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 transition hover:border-primary-200 hover:shadow-soft dark:hover:border-primary-800',
@@ -78,7 +78,7 @@ export function FileRow({ file, nested, showModule, solutionBelow }: FileRowProp
           >
             <Download className="size-5" aria-hidden />
           </a>
-          <Link to={`/view/${file.id}`} className="btn-secondary ml-1 hidden sm:inline-flex" aria-label={t.file.openTitle(file.title)}>
+          <Link to={`/view/${file.id}`} className="btn-secondary ms-1 hidden sm:inline-flex" aria-label={t.file.openTitle(file.title)}>
             {t.file.open}
           </Link>
         </div>

@@ -2,6 +2,7 @@ import { Search } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { t } from '../../i18n';
 import { cn } from '../../lib/format';
+import { LanguageToggle } from '../ui/LanguageToggle';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Logo } from './Logo';
 import { navItems } from './navItems';
@@ -11,10 +12,11 @@ export function MobileTopBar() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-surface/85 px-4 backdrop-blur-md lg:hidden">
       <Logo />
-      <div className="ml-auto flex items-center">
+      <div className="ms-auto flex items-center">
         <Link to="/search" className="icon-btn" aria-label={t.nav.search}>
           <Search className="size-5" aria-hidden />
         </Link>
+        <LanguageToggle />
         <ThemeToggle />
       </div>
     </header>

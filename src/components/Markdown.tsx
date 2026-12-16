@@ -38,12 +38,12 @@ function list(lines: string[], ordered: boolean, key: number) {
   }
   const Tag = ordered ? 'ol' : 'ul';
   return (
-    <Tag key={key} className={cn('space-y-1.5 pl-5', ordered ? 'list-decimal' : 'list-disc', 'marker:text-primary-500')}>
+    <Tag key={key} className={cn('space-y-1.5 ps-5', ordered ? 'list-decimal' : 'list-disc', 'marker:text-primary-500')}>
       {items.map((it, i) => (
-        <li key={i} className="pl-1">
+        <li key={i} className="ps-1">
           {inline(it.text)}
           {it.children.length > 0 && (
-            <ul className="mt-1.5 list-[circle] space-y-1 pl-5 text-ink-muted marker:text-ink-faint">
+            <ul className="mt-1.5 list-[circle] space-y-1 ps-5 text-ink-muted marker:text-ink-faint">
               {it.children.map((c, j) => (
                 <li key={j}>{inline(c)}</li>
               ))}
@@ -76,7 +76,7 @@ function table(lines: string[], key: number) {
   const [head, ...body] = rows.map(cells);
   return (
     <div key={key} className="overflow-x-auto rounded-xl border border-line">
-      <table className="w-full text-left text-sm">
+      <table className="w-full text-start text-sm">
         <thead className="bg-surface-muted text-ink">
           <tr>
             {head.map((c, i) => (
@@ -134,7 +134,7 @@ function blocks(text: string): ReactNode[] {
         <aside
           key={k++}
           className={cn(
-            'space-y-1 rounded-xl border-l-4 px-4 py-3 text-sm',
+            'space-y-1 rounded-xl border-s-4 px-4 py-3 text-sm',
             warn ? 'border-amber-400 bg-amber-50 dark:bg-amber-500/10' : 'border-primary-500 bg-primary-50 dark:bg-primary-500/10',
           )}
         >
