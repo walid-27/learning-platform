@@ -1,6 +1,6 @@
 import Fuse from 'fuse.js';
 import { Search, SearchX } from 'lucide-react';
-import { useMemo, type ReactNode } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FileList } from '../components/FileList';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -79,22 +79,42 @@ const SUGGESTIONS = ['Examen 2024/2025', 'Série 3', 'Sémaphores', 'Diagramme',
 
 export default function SearchPage() {
   const [params, setParams] = useSearchParams();
-  const q = params.get('q') ?? '';
+  const urlQ = params.get('q') ?? '';
+  // The box keeps its own text: the URL is updated after it, so fast typing or a paste never loses characters.
+  const [q, setQ] = useState(urlQ);
+  const lastWritten = useRef(urlQ);
+  useEffect(() => {
+    // The URL changed from outside (link, back button): show that query.
+    if (urlQ !== lastWritten.current) {
+      lastWritten.current = urlQ;
+      setQ(urlQ);
+    }
+  }, [urlQ]);
+  const deferredQ = useDeferredValue(q);
   const moduleFilter = params.get('module') ?? '';
   const catFilter = params.get('cat') ?? '';
   useDocumentTitle(q ? `${t.search.title} : ${q}` : t.search.title);
 
   const update = (key: string, value: string) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    setParams(next, { replace: true });
+    if (key === 'q') {
+      setQ(value);
+      lastWritten.current = value;
+    }
+    setParams(
+      prev => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
   };
 
   const results = useMemo(() => {
-    const base = q.trim() ? searchFiles(q) : moduleFilter || catFilter ? allFiles : [];
+    const base = deferredQ.trim() ? searchFiles(deferredQ) : moduleFilter || catFilter ? allFiles : [];
     return base.filter(f => (!moduleFilter || f.moduleId === moduleFilter) && (!catFilter || f.category === catFilter));
-  }, [q, moduleFilter, catFilter]);
+  }, [deferredQ, moduleFilter, catFilter]);
 
   const searching = Boolean(q.trim() || moduleFilter || catFilter);
 

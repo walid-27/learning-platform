@@ -49,6 +49,8 @@ const fr = {
     newSubtitle: 'Les cours, séries et TP de cette année, ajoutés à côté des documents des années précédentes.',
     newCount: (n: number) => `${n} nouveau${n > 1 ? 'x' : ''}`,
     statNew: 'nouveaux cette année',
+    shareText: 'Tu as des ressources (cours, séries, examens corrigés…) ? Rejoins notre chaîne Telegram et envoie-les : elles seront ajoutées au site.',
+    shareButton: 'Envoyer sur Telegram',
     tipTitle: 'Conseil d’étude',
     tip: 'Lis le cours, fais la série de TD sans regarder, puis compare avec le corrigé. Termine par un examen des années précédentes.',
   },
@@ -231,6 +233,11 @@ const fr = {
     weightTitle: 'Poids de l’examen',
     weightHint: 'En général 60 % examen et 40 % contrôle continu. Change-le si ton enseignant·e utilise une autre règle.',
     localNote: 'Tes notes restent dans ce navigateur. Elles ne sont envoyées nulle part.',
+    invalidMark: 'Entre 0 et 20',
+    invalidWarning: (n: number) =>
+      n > 1
+        ? `${n} notes ne sont pas valides : elles ne sont pas comptées. Une note doit être entre 0 et 20.`
+        : 'Une note n’est pas valide : elle n’est pas comptée. Une note doit être entre 0 et 20.',
   },
 
   notFound: {

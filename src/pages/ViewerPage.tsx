@@ -65,7 +65,7 @@ export default function ViewerPage() {
     <article>
       {/* Breadcrumb */}
       <nav aria-label={t.viewer.breadcrumb} className="mb-3 flex items-center gap-1 text-sm text-ink-muted">
-        <Link to={`/modules/${module.id}`} className="truncate rounded hover:text-ink hover:underline">
+        <Link to={`/modules/${module.id}`} dir="auto" className="truncate rtl:text-right rounded hover:text-ink hover:underline">
           {module.name}
         </Link>
         <ChevronRight className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden />
@@ -168,7 +168,7 @@ function SiblingLink({ file, direction, highlight }: { file: CourseFile; directi
       </span>
       <span className="min-w-0">
         <span className="block text-xs text-ink-muted">{isNext ? (highlight ? t.viewer.nextUp : t.viewer.next) : t.viewer.previous}</span>
-        <span className="block truncate font-medium text-ink">{file.title}</span>
+        <span dir="auto" className={cn('block truncate font-medium text-ink rtl:text-right', isNext && 'sm:text-right rtl:sm:text-left')}>{file.title}</span>
       </span>
     </Link>
   );

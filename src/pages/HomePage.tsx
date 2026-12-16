@@ -1,4 +1,4 @@
-import { ArrowRight, Calculator, Lightbulb, Sparkles } from 'lucide-react';
+import { ArrowRight, Calculator, Lightbulb, Send, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ModuleCard } from '../components/ModuleCard';
@@ -9,6 +9,7 @@ import { ModuleIcon } from '../components/ModuleIcon';
 import { CATEGORIES, currentFiles, currentYear, getFile, modules, studyFiles } from '../data';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useStudy } from '../hooks/useStudy';
+import { TELEGRAM_URL } from '../config';
 import { t } from '../i18n';
 
 export function HomePage() {
@@ -37,40 +38,57 @@ export function HomePage() {
 
   return (
     <div className="space-y-12">
-      {/* Hero */}
-      <section
-        aria-labelledby="hero-title"
-        className="relative overflow-hidden rounded-3xl border border-line bg-surface px-5 py-8 shadow-soft sm:px-10 sm:py-12"
-      >
-        <div aria-hidden className="pointer-events-none absolute -top-24 -end-20 size-72 rounded-full bg-primary-400/20 blur-3xl dark:bg-primary-500/20" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-28 -start-16 size-64 rounded-full bg-accent-300/25 blur-3xl dark:bg-accent-500/10" />
+      {/* Telegram banner + hero, kept close together */}
+      <div className="space-y-4">
+        {/* Telegram: put the channel link in src/config.ts */}
+        <aside className="flex flex-col gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 dark:border-sky-500/30 dark:bg-sky-500/10">
+          <p className="text-sm font-medium text-sky-900 dark:text-sky-100">{t.home.shareText}</p>
+          <a
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn shrink-0 self-start bg-sky-600 text-white hover:bg-sky-700 sm:self-auto"
+          >
+            <Send className="size-4 rtl:-scale-x-100" aria-hidden />
+            {t.home.shareButton}
+          </a>
+        </aside>
 
-        <div className="relative max-w-2xl">
-          <p className="text-sm font-semibold text-primary-600 dark:text-primary-300">{t.home.kicker}</p>
-          <h1 id="hero-title" className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {t.home.title}
-          </h1>
-          <p className="mt-3 text-base text-ink-muted sm:text-lg">{t.home.subtitle}</p>
+        {/* Hero */}
+        <section
+          aria-labelledby="hero-title"
+          className="relative overflow-hidden rounded-3xl border border-line bg-surface px-5 py-8 shadow-soft sm:px-10 sm:py-12"
+        >
+          <div aria-hidden className="pointer-events-none absolute -top-24 -end-20 size-72 rounded-full bg-primary-400/20 blur-3xl dark:bg-primary-500/20" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-28 -start-16 size-64 rounded-full bg-accent-300/25 blur-3xl dark:bg-accent-500/10" />
 
-          <SearchBar
-            className="mt-7"
-            size="lg"
-            value={query}
-            onChange={setQuery}
-            placeholder={t.home.searchPlaceholder}
-            onSubmit={q => navigate(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search')}
-          />
+          <div className="relative max-w-2xl">
+            <p className="text-sm font-semibold text-primary-600 dark:text-primary-300">{t.home.kicker}</p>
+            <h1 id="hero-title" className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              {t.home.title}
+            </h1>
+            <p className="mt-3 text-base text-ink-muted sm:text-lg">{t.home.subtitle}</p>
 
-          <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-            {stats.map(s => (
-              <li key={s.label} className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-bold text-ink tabular-nums">{s.value}</span>
-                <span className="text-sm text-ink-muted">{s.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+            <SearchBar
+              className="mt-7"
+              size="lg"
+              value={query}
+              onChange={setQuery}
+              placeholder={t.home.searchPlaceholder}
+              onSubmit={q => navigate(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search')}
+            />
+
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+              {stats.map(s => (
+                <li key={s.label} className="flex items-baseline gap-1.5">
+                  <span className="text-2xl font-bold text-ink tabular-nums">{s.value}</span>
+                  <span className="text-sm text-ink-muted">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
 
       {/* Recently viewed */}
       {recentFiles.length > 0 && (
@@ -105,7 +123,7 @@ export function HomePage() {
                 >
                   <ModuleIcon module={module} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium text-ink">{module.name}</span>
+                    <span dir="auto" className="block truncate rtl:text-right font-medium text-ink">{module.name}</span>
                     <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-primary-700 dark:text-primary-300">
                       <Sparkles className="size-3" aria-hidden />
                       {t.home.newCount(count)}

@@ -32,7 +32,7 @@ export default function SummaryPage() {
   return (
     <article className="mx-auto max-w-3xl">
       <nav aria-label={t.viewer.breadcrumb} className="mb-4 flex items-center gap-1 text-sm text-ink-muted">
-        <Link to={`/modules/${module.id}`} className="truncate rounded hover:text-ink hover:underline">
+        <Link to={`/modules/${module.id}`} dir="auto" className="truncate rtl:text-right rounded hover:text-ink hover:underline">
           {module.name}
         </Link>
         <ChevronRight className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden />
@@ -91,7 +91,7 @@ export default function SummaryPage() {
             <ArrowLeft className="size-4 shrink-0 text-ink-muted rtl:-scale-x-100" aria-hidden />
             <span className="min-w-0">
               <span className="block text-xs text-ink-muted">{t.viewer.previous}</span>
-              <span className="block truncate font-medium text-ink">{prev.title}</span>
+              <span dir="auto" className="block truncate rtl:text-right font-medium text-ink">{prev.title}</span>
             </span>
           </Link>
         ) : (
@@ -102,7 +102,7 @@ export default function SummaryPage() {
             <ArrowRight className="size-4 shrink-0 text-ink-muted rtl:-scale-x-100" aria-hidden />
             <span className="min-w-0">
               <span className="block text-xs text-ink-muted">{t.viewer.next}</span>
-              <span className="block truncate font-medium text-ink">{next.title}</span>
+              <span dir="auto" className="block truncate font-medium text-ink rtl:text-right sm:text-right rtl:sm:text-left">{next.title}</span>
             </span>
           </Link>
         )}

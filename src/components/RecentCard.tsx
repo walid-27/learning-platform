@@ -9,11 +9,11 @@ export function RecentCard({ file }: { file: CourseFile }) {
     <Link to={`/view/${file.id}`} className="card card-hover flex items-center gap-3 p-3" title={file.title}>
       <FileTypeIcon file={file} />
       <span className="min-w-0">
-        <span className="block truncate text-sm font-medium text-ink">
+        <span dir="auto" className="block truncate rtl:text-right text-sm font-medium text-ink">
           {file.heading}
           {file.subtitle && <span className="font-normal text-ink-muted"> · {file.subtitle}</span>}
         </span>
-        <span className="block truncate text-xs text-ink-muted">
+        <span dir="auto" className="block truncate rtl:text-right text-xs text-ink-muted">
           {module?.name} · {t.categories[file.category]}
         </span>
       </span>

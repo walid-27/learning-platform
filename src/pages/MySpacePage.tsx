@@ -64,7 +64,7 @@ export default function MySpacePage() {
                   <ModuleIcon module={m} size="sm" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2 text-sm">
-                      <Link to={`/modules/${m.id}`} className="truncate font-medium text-ink hover:underline">
+                      <Link to={`/modules/${m.id}`} dir="auto" className="truncate rtl:text-right font-medium text-ink hover:underline">
                         {m.name}
                       </Link>
                       <span className="shrink-0 text-xs text-ink-muted tabular-nums">

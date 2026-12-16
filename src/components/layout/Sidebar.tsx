@@ -72,7 +72,7 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
                     <span className="sr-only">{m.name}</span>
                   ) : (
                     <>
-                      <span className="min-w-0 flex-1 truncate">{m.name}</span>
+                      <span dir="auto" className="min-w-0 flex-1 truncate rtl:text-right">{m.name}</span>
                       {pct > 0 && (
                         <span className={cn('rounded-full px-1.5 text-[11px] font-semibold tabular-nums', colorOf(m.color).soft, colorOf(m.color).text)}>
                           {pct}%

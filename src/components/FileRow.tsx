@@ -38,7 +38,8 @@ export function FileRow({ file, nested, showModule, solutionBelow }: FileRowProp
         <div className="min-w-0 flex-1">
           <Link
             to={`/view/${file.id}`}
-            className="block truncate font-medium text-ink after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary-500"
+            dir="auto"
+            className="block truncate rtl:text-right font-medium text-ink after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary-500"
             title={file.title}
           >
             {file.heading}

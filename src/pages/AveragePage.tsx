@@ -1,4 +1,4 @@
-import { Calculator, CircleCheck, CircleX, RotateCcw } from 'lucide-react';
+import { Calculator, CircleCheck, CircleX, RotateCcw, TriangleAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ModuleIcon } from '../components/ModuleIcon';
 import { getModule } from '../data';
@@ -11,12 +11,14 @@ import { cn } from '../lib/format';
 const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const tone = (avg: number) => (avg >= PASS_MARK ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400');
 
-/** Accepts "12", "12.5", "12,5"; clamps to 0–20. Returns undefined for an empty box. */
+/** Accepts "12", "12.5", "12,5". Returns undefined for an empty box or an invalid mark (not a number, < 0 or > 20). */
 function parseMark(raw: string): number | undefined {
   const v = Number(raw.replace(',', '.'));
-  if (raw.trim() === '' || Number.isNaN(v)) return undefined;
-  return Math.min(20, Math.max(0, v));
+  if (raw.trim() === '' || Number.isNaN(v) || v < 0 || v > 20) return undefined;
+  return v;
 }
+
+const isInvalid = (raw: string) => raw.trim() !== '' && parseMark(raw) === undefined;
 
 export default function AveragePage() {
   useDocumentTitle(t.average.title);
@@ -27,6 +29,8 @@ export default function AveragePage() {
   const marks: Marks = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, parseMark(v)]));
   const result = computeSemester(marks, examPct / 100);
   const filled = Object.values(marks).filter(v => v !== undefined).length;
+  // Invalid marks are left out of the calculation (counted like an empty box) and flagged.
+  const invalidCount = Object.values(raw).filter(isInvalid).length;
 
   const setMark = (key: string, value: string) => setRaw(prev => ({ ...prev, [key]: value }));
 
@@ -75,6 +79,13 @@ export default function AveragePage() {
           <p className="text-sm text-ink-muted">{t.average.credits(result.earned, result.credits)}</p>
         </div>
       </section>
+
+      {invalidCount > 0 && (
+        <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {t.average.invalidWarning(invalidCount)}
+        </p>
+      )}
 
       {/* Table: same layout as the official sheet */}
       <section aria-label={t.average.title} className="overflow-hidden rounded-card border border-line bg-surface">
@@ -191,8 +202,8 @@ function ModuleRow({
 }
 
 function MarkInput({ id, kind, moduleName, value, onChange }: { id: string; kind: Mark; moduleName: string; value: string; onChange: (key: string, value: string) => void }) {
-  const parsed = parseMark(value);
-  const invalid = value.trim() !== '' && (parsed === undefined || Number(value.replace(',', '.')) !== parsed);
+  const invalid = isInvalid(value);
+  const errorId = `${id}-error`;
   return (
     <label className="flex min-w-0 flex-1 flex-col gap-1">
       <span className="text-center text-[11px] font-medium tracking-wide text-ink-muted uppercase">{t.average.marks[kind]}</span>
@@ -202,14 +213,21 @@ function MarkInput({ id, kind, moduleName, value, onChange }: { id: string; kind
         autoComplete="off"
         placeholder="—"
         value={value}
-        onChange={e => onChange(id, e.target.value.replace(/[^\d.,]/g, '').slice(0, 5))}
+        // Keep "-" so a negative mark is shown as invalid instead of silently turning "-3" into "3".
+        onChange={e => onChange(id, e.target.value.replace(/[^\d.,-]/g, '').slice(0, 6))}
         aria-label={t.average.markLabel(t.average.marks[kind], moduleName)}
         aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? errorId : undefined}
         className={cn(
           'h-10 w-full min-w-0 rounded-xl border bg-surface-muted px-2 text-center font-semibold text-ink tabular-nums outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20',
-          invalid ? 'border-red-400' : 'border-line',
+          invalid ? 'border-red-400 text-red-600 dark:text-red-400' : 'border-line',
         )}
       />
+      {invalid && (
+        <span id={errorId} className="text-center text-[11px] leading-tight font-medium text-red-600 dark:text-red-400">
+          {t.average.invalidMark}
+        </span>
+      )}
     </label>
   );
 }
@@ -222,7 +240,7 @@ function SummaryRow({ label, coef, credits, average, earned, strong }: { label: 
         strong ? 'bg-primary-600 font-semibold text-white' : 'border-b border-line bg-primary-50 font-medium text-primary-800 dark:bg-primary-500/10 dark:text-primary-200',
       )}
     >
-      <span className="truncate">{label}</span>
+      <span dir="auto" className="truncate rtl:text-right">{label}</span>
       <span className="hidden text-center tabular-nums lg:block">{coef}</span>
       <span className="hidden text-center tabular-nums lg:block">{credits}</span>
       <span className="hidden lg:block" />

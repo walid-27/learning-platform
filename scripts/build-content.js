@@ -232,7 +232,8 @@ function makeFile(abs, mod, folders, category) {
   if (usedPaths.has(urlPath)) urlPath = urlPath.replace(/(\.[a-z0-9]+)?$/, `-${hash(rel)}$1`);
   usedPaths.add(urlPath);
   const driveId = DRIVE_LINKS[rel];
-  const hosted = SELF_HOST_ALL || !driveId;
+  // Code files (.lex, .java…) are tiny text that Google Drive can't preview: the site serves them itself.
+  const hosted = SELF_HOST_ALL || !driveId || fileType(ext) === 'code';
   if (hosted) copies.push({ from: abs, to: path.join(ROOT, 'public', ...urlPath.split('/')), size: stat.size, mtime: stat.mtimeMs });
 
   return {
