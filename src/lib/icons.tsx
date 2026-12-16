@@ -57,5 +57,5 @@ export const fileTypeTone: Record<FileType, string> = {
   slides: 'bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-300',
   video: 'bg-pink-50 text-pink-600 dark:bg-pink-500/10 dark:text-pink-300',
   archive: 'bg-stone-100 text-stone-600 dark:bg-stone-500/10 dark:text-stone-300',
-  other: 'bg-slate-100 text-slate-600 dark:bg-slate-500/10 dark:text-slate-300',
+  other: 'bg-neutral-100 text-neutral-600 dark:bg-neutral-500/10 dark:text-neutral-300',
 };

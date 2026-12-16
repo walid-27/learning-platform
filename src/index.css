@@ -67,13 +67,13 @@
 }
 
 .dark {
-  --canvas: #0b1020;
-  --surface: #121a2e;
-  --surface-muted: #19223a;
-  --line: #26304a;
-  --ink: #e8ecf5;
-  --ink-muted: #a3afc4;
-  --ink-faint: #8b97ad;
+  --canvas: #000000;
+  --surface: #0f0f0f;
+  --surface-muted: #1a1a1a;
+  --line: #2a2a2a;
+  --ink: #ededed;
+  --ink-muted: #a3a3a3;
+  --ink-faint: #8a8a8a;
   color-scheme: dark;
 }
 
