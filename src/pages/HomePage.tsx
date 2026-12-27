@@ -1,4 +1,4 @@
-import { ArrowRight, Calculator, Lightbulb, Send, Sparkles } from 'lucide-react';
+import { ArrowRight, Calculator, Lightbulb, Send, Sparkles, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ModuleCard } from '../components/ModuleCard';
@@ -9,7 +9,7 @@ import { ModuleIcon } from '../components/ModuleIcon';
 import { CATEGORIES, currentFiles, currentYear, getFile, modules, studyFiles } from '../data';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useStudy } from '../hooks/useStudy';
-import { TELEGRAM_URL } from '../config';
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_URL } from '../config';
 import { t } from '../i18n';
 
 export function HomePage() {
@@ -40,18 +40,24 @@ export function HomePage() {
     <div className="space-y-12">
       {/* Telegram banner + hero, kept close together */}
       <div className="space-y-4">
-        {/* Telegram: put the bot link in src/config.ts */}
+        {/* Telegram: the bot and channel links are in src/config.ts */}
         <aside className="flex flex-col gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 dark:border-sky-500/30 dark:bg-sky-500/10">
           <p className="text-sm font-medium text-sky-900 dark:text-sky-100">{t.home.shareText}</p>
-          <a
-            href={TELEGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="btn shrink-0 self-start bg-sky-600 text-white hover:bg-sky-700 sm:self-auto"
-          >
-            <Send className="size-4 rtl:-scale-x-100" aria-hidden />
-            {t.home.shareButton}
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="btn bg-sky-600 text-white hover:bg-sky-700">
+              <Send className="size-4 rtl:-scale-x-100" aria-hidden />
+              {t.home.shareButton}
+            </a>
+            <a
+              href={TELEGRAM_CHANNEL_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="btn border border-sky-300 text-sky-800 hover:bg-sky-100 dark:border-sky-500/40 dark:text-sky-100 dark:hover:bg-sky-500/20"
+            >
+              <Users className="size-4" aria-hidden />
+              {t.home.channelButton}
+            </a>
+          </div>
         </aside>
 
         {/* Hero */}
