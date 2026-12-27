@@ -40,7 +40,7 @@ export function HomePage() {
     <div className="space-y-12">
       {/* Telegram banner + hero, kept close together */}
       <div className="space-y-4">
-        {/* Telegram: put the channel link in src/config.ts */}
+        {/* Telegram: put the bot link in src/config.ts */}
         <aside className="flex flex-col gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 dark:border-sky-500/30 dark:bg-sky-500/10">
           <p className="text-sm font-medium text-sky-900 dark:text-sky-100">{t.home.shareText}</p>
           <a

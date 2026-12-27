@@ -49,7 +49,7 @@ const fr = {
     newSubtitle: 'Les cours, séries et TP de cette année, ajoutés à côté des documents des années précédentes.',
     newCount: (n: number) => `${n} nouveau${n > 1 ? 'x' : ''}`,
     statNew: 'nouveaux cette année',
-    shareText: 'Tu as des ressources (cours, séries, examens corrigés…) ? Rejoins notre chaîne Telegram et envoie-les : elles seront ajoutées au site.',
+    shareText: 'Tu as des ressources (cours, séries, examens corrigés…) ? Envoie-les à notre bot Telegram : elles seront ajoutées au site après validation.',
     shareButton: 'Envoyer sur Telegram',
     tipTitle: 'Conseil d’étude',
     tip: 'Lis le cours, fais la série de TD sans regarder, puis compare avec le corrigé. Termine par un examen des années précédentes.',
